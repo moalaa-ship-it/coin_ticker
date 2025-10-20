@@ -10,8 +10,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 CoinData coinData = CoinData();
 
 class PriceScreen extends StatefulWidget {
+  const PriceScreen({super.key});
   @override
-  _PriceScreenState createState() => _PriceScreenState();
+  @override
+  State<PriceScreen> createState() => _PriceScreenState();
 }
 
 class _PriceScreenState extends State<PriceScreen> {
@@ -41,7 +43,7 @@ class _PriceScreenState extends State<PriceScreen> {
     getRate();
     super.initState();
   }
-
+  // android theme
   DropdownButton<String> getDropDownItemsAndroid() {
     List<DropdownMenuItem<String>> dropDownItems = [];
     for (String currency in currenciesList) {
@@ -69,6 +71,7 @@ class _PriceScreenState extends State<PriceScreen> {
     );
   }
 
+  // ios theme
   CupertinoPicker getDropDownItemsIOS() {
     List<Text> dropDownItems = [];
     for (String currency in currenciesList) {
@@ -142,7 +145,9 @@ class _PriceScreenState extends State<PriceScreen> {
             alignment: Alignment.center,
             padding: EdgeInsets.only(bottom: 25.h),
             color: Colors.yellowAccent,
-            child: Platform.isIOS ? getDropDownItemsIOS() : getDropDownItemsAndroid(),
+            child: Platform.isIOS
+                ? getDropDownItemsIOS()
+                : getDropDownItemsAndroid(),
           ),
         ],
       ),

@@ -13,7 +13,6 @@ const List<String> currenciesList = [
   'HKD',
   'IDR',
   'ILS',
-  'INR',
   'JPY',
   'MXN',
   'NOK',
@@ -40,7 +39,7 @@ class CoinData {
       double rate = decodedData ['rate'];
       return rate ;
     }else{
-      Future.error('${response.statusCode} , error! ');
+      return Future.error('${response.statusCode} , error! ');
     }
   }
 }

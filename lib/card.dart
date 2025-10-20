@@ -7,18 +7,19 @@ class NewCard extends StatelessWidget {
   final String selectedCurrency;
 
   const NewCard({
-    Key? key,
+    super.key,
     required this.coin,
     required this.rate,
     required this.selectedCurrency,
-  }) : super(key: key);
+  });
+
 
   @override
   Widget build(BuildContext context) {
     return Card(
       color: Colors.yellowAccent,
       shadowColor: Colors.white,
-      elevation: 5.0,
+      elevation: 5.0, 
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12.r),
       ),

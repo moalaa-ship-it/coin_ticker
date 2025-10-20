@@ -5,10 +5,12 @@ import 'price_screen.dart';
 void main() => runApp(MyApp());
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-      designSize: const Size(390, 844), // base design size (iPhone 13 standard)
+      // screenUtil
+      designSize: const Size(390, 844), // size of my iphone 14
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
@@ -16,7 +18,7 @@ class MyApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           theme: ThemeData.dark().copyWith(
             scrollbarTheme: ScrollbarThemeData(
-              thumbColor: MaterialStateProperty.all(const Color(0xFF4F200D)),
+              thumbColor: WidgetStateProperty.all(const Color(0xFF4F2000)),
             ),
             primaryColor: Colors.lightBlue,
             scaffoldBackgroundColor: Colors.black,
